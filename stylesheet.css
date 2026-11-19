@@ -109,28 +109,46 @@ h2 {
   font-size: 32px;
 }
 
-.one {
-  width: 160px;
-  height: 160px;
+.entry-thumbnail {
   position: relative;
+  width: 200px;
+  max-width: 100%;
+  aspect-ratio: 4 / 3;
+  flex-shrink: 0;
   overflow: hidden;
+  background: white;
 }
 
-.two {
-  width: 160px;
-  height: 160px;
-  position: absolute;
-  transition: opacity .2s ease-in-out;
-  -moz-transition: opacity .2s ease-in-out;
-  -webkit-transition: opacity .2s ease-in-out;
-}
-
-.one img,
-.one video {
+.entry-thumbnail img,
+.entry-thumbnail video {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  display: block;
+  object-fit: contain;
+}
+
+.entry-thumbnail-hover {
+  position: absolute;
+  inset: 0;
+  background: white;
+  opacity: 0;
+  transition: opacity .2s ease-in-out;
+}
+
+.projects-list {
+  width: 100%;
+  border-spacing: 0 10px;
+}
+
+.project-media {
+  width: 200px;
+  padding: 16px;
+  vertical-align: middle;
+}
+
+.project-details {
+  padding: 8px 16px 8px 8px;
+  vertical-align: middle;
 }
 
 .experience-list {
@@ -227,33 +245,8 @@ span.highlight {
   padding: 8px 0;
 }
 
-.publication-image {
-  position: relative;
-  display: block;
-  width: 220px;
-  max-width: 100%;
-  height: auto;
-  flex: 0 0 220px;
-}
-
-.publication-image img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.publication-image .publication-image-hover {
-  position: absolute;
-  inset: 0;
-  height: 100%;
-  object-fit: contain;
-  background: white;
-  opacity: 0;
-  transition: opacity .2s ease-in-out;
-}
-
-.publication:hover .publication-image-hover,
-.publication:focus-within .publication-image-hover {
+.publication:hover .entry-thumbnail-hover,
+.publication:focus-within .entry-thumbnail-hover {
   opacity: 1;
 }
 
@@ -274,8 +267,14 @@ span.highlight {
     gap: 16px;
   }
 
-  .publication-image {
-    width: 280px;
-    flex-basis: auto;
+  .projects-list tr {
+    display: block;
+    margin-bottom: 16px;
+  }
+
+  .projects-list td {
+    display: block;
+    width: auto;
+    padding: 8px 16px;
   }
 }
